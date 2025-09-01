@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionIL | Community Server - Professional Gaming Platform</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+    
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --accent: #f093fb;
+      --bg-dark: #0a0a0a;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.8);
+      --text-muted: rgba(255, 255, 255, 0.6);
+      --success: #22c55e;
+      --error: #ef4444;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(ellipse at top, #1e3c72 0%, #0a0a0a 50%, #000000 100%);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Background Effects */
+    .bg-effects {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aurora {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(102, 126, 234, 0.1), transparent, rgba(118, 75, 162, 0.1), transparent);
+      animation: rotate 20s linear infinite;
+      opacity: 0.3;
+    }
+
+    .floating-orbs {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      animation: float 15s ease-in-out infinite;
+    }
+
+    .orb:nth-child(1) { width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s; }
+    .orb:nth-child(2) { width: 150px; height: 150px; top: 70%; left: 80%; animation-delay: 5s; }
+    .orb:nth-child(3) { width: 80px; height: 80px; top: 40%; left: 60%; animation-delay: 10s; }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.1); }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      width: 300px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      border-right: 1px solid var(--glass-border);
+      padding: 30px;
+      z-index: 1000;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .logo-section {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      animation: pulse 3s ease-in-out infinite;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
+    }
+
+    .logo-subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 16px 20px;
+      margin: 8px 0;
+      border-radius: 16px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-link i {
+      margin-left: 12px;
+      font-size: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .nav-link:hover::before,
+    .nav-link.active::before {
+      left: 0;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+      transform: translateX(-5px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .nav-link:hover i {
+      transform: scale(1.1);
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 300px;
+      min-height: 100vh;
+      z-index: 10;
+      position: relative;
+    }
+
+    .content-section {
+      display: none;
+      padding: 50px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .content-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+    }
+
+    .section-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 35px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+      border-color: rgba(102, 126, 234, 0.3);
+    }
+
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      animation: iconBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .card-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .card-button {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .card-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      filter: brightness(1.1);
+    }
+
+    .card-button i {
+      margin-left: 8px;
+    }
+
+    /* Server Status */
+    .server-status {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 35px;
+      margin: 30px 0;
+      text-align: center;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .status-item {
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .status-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+    }
+
+    .status-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .status-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 25px;
+      margin: 15px 0;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    .status-dot.offline {
+      background: var(--error);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Players List */
+    .players-section {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 35px;
+      margin: 30px 0;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .player-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .player-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+      border-color: rgba(102, 126, 234, 0.3);
+    }
+
+    .player-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .player-info h4 {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .player-info p {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* AI Chat */
+    .chat-container {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      height: 70vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 20px 25px;
+      border-bottom: 1px solid var(--glass-border);
+      background: rgba(102, 126, 234, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .ai-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .chat-info h3 {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .chat-status {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .daily-counter {
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .limit-bar {
+      width: 120px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .limit-progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.3s ease;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 25px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .message {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+      animation: messageSlide 0.4s ease;
+    }
+
+    .message.user {
+      flex-direction: row-reverse;
+    }
+
+    @keyframes messageSlide {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .msg-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .message.user .msg-avatar {
+      background: linear-gradient(135deg, var(--accent), #f5576c);
+    }
+
+    .msg-content {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 12px 16px;
+      border-radius: 16px;
+      max-width: 75%;
+      word-wrap: break-word;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      line-height: 1.5;
+    }
+
+    .message.user .msg-content {
+      background: linear-gradient(135deg, rgba(240, 147, 251, 0.2), rgba(245, 87, 108, 0.2));
+      border-color: rgba(240, 147, 251, 0.3);
+    }
+
+    .typing {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      width: fit-content;
+      margin-bottom: 20px;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: typingAnim 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes typingAnim {
+      0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    .chat-input-area {
+      padding: 20px 25px;
+      border-top: 1px solid var(--glass-border);
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .input-wrapper {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      color: var(--text-primary);
+      font-size: 14px;
+      resize: none;
+      max-height: 100px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .chat-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .input-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .input-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .file-preview {
+      display: none;
+      margin: 10px 0;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .file-preview img {
+      max-width: 150px;
+      max-height: 150px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .remove-file {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(239, 68, 68, 0.8);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    /* Team Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .team-member {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-member::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .team-member:hover::before {
+      opacity: 1;
+    }
+
+    .team-member:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+    }
+
+    .member-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 15px;
+    }
+
+    .member-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .member-role {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .member-discord {
+      background: rgba(114, 137, 218, 0.2);
+      border: 1px solid rgba(114, 137, 218, 0.3);
+      color: #7289da;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Loading & Messages */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 2px solid rgba(102, 126, 234, 0.2);
+      border-top: 2px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 10px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .error-msg {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .success-msg {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #86efac;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    /* Mobile */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 1.1rem;
+      z-index: 1001;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        width: 100%;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .content-section {
+        padding: 30px 20px;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .chat-container {
+        height: 60vh;
+      }
+    }
+
+    /* Additional Animations */
+    .fade-in {
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background Effects -->
+<div class="bg-effects">
+  <div class="aurora"></div>
+  <div class="floating-orbs">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+</div>
+
+<!-- Mobile Menu -->
+<button class="mobile-menu" onclick="toggleSidebar()">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <div class="logo-section">
+    <div class="logo">🎮</div>
+    <div class="logo-text">VisionIL</div>
+    <div class="logo-subtitle">Community Server</div>
+  </div>
+  
+  <nav>
+    <a href="#" class="nav-link active" onclick="showSection('home')">
+      <i class="fas fa-home"></i>
+      בית
+    </a>
+    <a href="#" class="nav-link" onclick="showSection('fivem')">
+      <i class="fas fa-gamepad"></i>
+      FiveM Server
+    </a>
+    <a href="#" class="nav-link" onclick="showSection('cloudways')">
+      <i class="fas fa-cloud"></i>
+      CloudWays
+    </a>
+    <a href="#" class="nav-link" onclick="showSection('discord')">
+      <i class="fab fa-discord"></i>
+      דיסקורד
+    </a>
+    <a href="#" class="nav-link" onclick="showSection('ai-chat')">
+      <i class="fas fa-robot"></i>
+      צ'אט AI
+    </a>
+  </nav>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+  
+  <!-- Home Section -->
+  <section id="home" class="content-section active">
+    <div class="section-header">
+      <h1 class="section-title">ברוכים הבאים ל-VisionIL</h1>
+      <p class="section-subtitle">הקהילה הישראלית המובילה במשחקי FiveM עם שרתים מתקדמים וקהילה פעילה</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card fade-in">
+        <div class="card-icon">🎮</div>
+        <h3 class="card-title">FiveM RolePlay</h3>
+        <p class="card-description">חוויית רולפליי מלאה ומתקדמת עם מערכות ייחודיות ומאות שחקנים פעילים יומית.</p>
+        <a href="https://connect.cfx.re/join/8p7rmm" target="_blank" class="card-button">
+          <i class="fas fa-play"></i>
+          התחבר לשרת
+        </a>
+      </div>
+
+      <div class="card fade-in">
+        <div class="card-icon">☁️</div>
+        <h3 class="card-title">CloudWays Hosting</h3>
+        <p class="card-description">שירותי אחסון מתקדמים ואמינים עם תמיכה טכנית מקצועית ופתרונות מותאמים.</p>
+        <button class="card-button" onclick="showSection('cloudways')">
+          <i class="fas fa-arrow-left"></i>
+          גלה עוד
+        </button>
+      </div>
+
+      <div class="card fade-in">
+        <div class="card-icon">💬</div>
+        <h3 class="card-title">קהילה פעילה</h3>
+        <p class="card-description">הצטרף לקהילת הדיסקורד הגדולה ביותר בישראל עם אלפי חברים פעילים.</p>
+        <a href="https://discord.gg/KADCUm2c9a" target="_blank" class="card-button">
+          <i class="fab fa-discord"></i>
+          הצטרף עכשיו
+        </a>
+      </div>
+
+      <div class="card fade-in">
+        <div class="card-icon">🤖</div>
+        <h3 class="card-title">צ'אט AI מתקדם</h3>
+        <p class="card-description">שוחח עם הבינה המלאכותית שלנו, קבל עזרה והעלה קבצים ותמונות.</p>
+        <button class="card-button" onclick="showSection('ai-chat')">
+          <i class="fas fa-arrow-left"></i>
+          התחל צ'אט
+        </button>
+      </div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-member" onclick="openDiscord('1270347546409046036')">
+        <div class="member-avatar">👑</div>
+        <div class="member-name">s1ko858</div>
+        <div class="member-role">מנהל הקהילה</div>
+        <div class="member-discord">לחץ לפתיחת דיסקורד</div>
+      </div>
+
+      <div class="team-member" onclick="openDiscord('1191730580413489272')">
+        <div class="member-avatar">💻</div>
+        <div class="member-name">NoamRX</div>
+        <div class="member-role">מתכנת הקהילה</div>
+        <div class="member-discord">לחץ לפתיחת דיסקורד</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FiveM Section -->
+  <section id="fivem" class="content-section">
+    <div class="section-header">
+      <h1 class="section-title">🎮 VisionIL FiveM</h1>
+      <p class="section-subtitle">השרת המתקדם ביותר בישראל עם חוויית רולפליי אמיתית</p>
+    </div>
+
+    <div class="server-status">
+      <h3 style="margin-bottom: 25px; font-size: 1.5rem; text-align: center;">סטטוס השרת</h3>
+      <div class="status-indicator">
+        <div class="status-dot" id="serverDot"></div>
+        <span id="serverStatus">בודק סטטוס...</span>
+      </div>
+      
+      <div class="status-grid">
+        <div class="status-item">
+          <div class="status-value" id="currentPlayers">0</div>
+          <div class="status-label">שחקנים מחוברים</div>
+        </div>
+        <div class="status-item">
+          <div class="status-value" id="maxPlayersCount">64</div>
+          <div class="status-label">מקסימום שחקנים</div>
+        </div>
+        <div class="status-item">
+          <div class="status-value" id="serverHealth">⚡</div>
+          <div class="status-label">סטטוס</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="players-section">
+      <h3 style="margin-bottom: 20px; text-align: center; font-size: 1.5rem;">👥 שחקנים מחוברים</h3>
+      <div id="playersContainer" class="players-grid">
+        <div class="loading">
+          <span>טוען רשימת שחקנים</span>
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3 class="card-title">VisionIL RolePlay V2</h3>
+        <p class="card-description">השרת החדש והמתקדם ביותר! התחבר עכשיו לחוויית רולפליי מלאה.</p>
+        <a href="https://connect.cfx.re/join/8p7rmm" target="_blank" class="card-button">
+          <i class="fas fa-play"></i>
+          התחבר לשרת
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3 class="card-title">פורום FiveM</h3>
+        <p class="card-description">פורום רשמי עם חדשות, עדכונים ומדריכים לשרת.</p>
+        <a href="https://discord.gg/VtzZ5MzMWV" target="_blank" class="card-button">
+          <i class="fas fa-external-link-alt"></i>
+          כנס לפורום
+        </a>
+      </div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-member" onclick="openDiscord('1270347546409046036')">
+        <div class="member-avatar">👑</div>
+        <div class="member-name">Ultra</div>
+        <div class="member-role">בעלים</div>
+        <div class="member-discord">Discord: Ultra</div>
+      </div>
+
+      <div class="team-member" onclick="openDiscord('1191730580413489272')">
+        <div class="member-avatar">💻</div>
+        <div class="member-name">NoamRX</div>
+        <div class="member-role">מתכנת ראשי</div>
+        <div class="member-discord">Discord: NoamRX</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CloudWays Section -->
+  <section id="cloudways" class="content-section">
+    <div class="section-header">
+      <h1 class="section-title">☁️ VisionIL CloudWays</h1>
+      <p class="section-subtitle">פתרונות אחסון מתקדמים ואמינים עם טכנולוגיות חדישות</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3 class="card-title">שירותי אחסון מתקדמים</h3>
+        <p class="card-description">
+          <strong>מה אנחנו מציעים:</strong><br><br>
+          • שרתים מהירים ויציבים - זמינות 99.9%<br>
+          • תמיכה טכנית מקצועית 24/7<br>
+          • מחירים תחרותיים והוגנים<br>
+          • הגדרה מותאמת אישית<br>
+          • גיבויים אוטומטיים ואבטחה מתקדמת<br>
+          • ממשק ניהול פשוט וידידותי
+        </p>
+        <a href="https://discord.gg/H7JUbE4qGF" target="_blank" class="card-button">
+          <i class="fas fa-cloud"></i>
+          הצטרף ל-CloudWays
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3 class="card-title">ביצועים מתקדמים</h3>
+        <p class="card-description">שרתים עם טכנולוגיות חדישות, SSD מהיר, רשתות אופטיות ואבטחה ברמה הגבוהה ביותר.</p>
+        <a href="https://discord.gg/H7JUbE4qGF" target="_blank" class="card-button">
+          <i class="fas fa-rocket"></i>
+          למד עוד
+        </a>
+      </div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-member" onclick="openDiscord('1270347546409046036')">
+        <div class="member-avatar">👑</div>
+        <div class="member-name">Ultra</div>
+        <div class="member-role">בעלים</div>
+        <div class="member-discord">Discord: Ultra</div>
+      </div>
+
+      <div class="team-member" onclick="openDiscord('1191730580413489272')">
+        <div class="member-avatar">💻</div>
+        <div class="member-name">NoamRX</div>
+        <div class="member-role">מתכנת ראשי</div>
+        <div class="member-discord">Discord: NoamRX</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discord Section -->
+  <section id="discord" class="content-section">
+    <div class="section-header">
+      <h1 class="section-title">📢 הצטרפו לדיסקורד</h1>
+      <p class="section-subtitle">הקהילה הגדולה ביותר בישראל עם אלפי חברים פעילים</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3 class="card-title">VisionIL Community</h3>
+        <p class="card-description">
+          <strong>מה תמצאו בדיסקורד:</strong><br><br>
+          • צ'אט כללי פעיל 24/7<br>
+          • ערוצי עזרה ותמיכה<br>
+          • הודעות ועדכונים<br>
+          • אירועים קהילתיים<br>
+          • תחרויות ופרסים<br>
+          • חברים חדשים מכל הארץ
+        </p>
+        <a href="https://discord.gg/KADCUm2c9a" target="_blank" class="card-button">
+          <i class="fab fa-discord"></i>
+          הצטרף עכשיו
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3 class="card-title">פורום FiveM</h3>
+        <p class="card-description">פורום מתמחה עם מדריכים, עדכונים, חדשות ותמיכה טכנית לשרת הFiveM.</p>
+        <a href="https://discord.gg/VtzZ5MzMWV" target="_blank" class="card-button">
+          <i class="fas fa-external-link-alt"></i>
+          כנס לפורום
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Chat Section -->
+  <section id="ai-chat" class="content-section">
+    <div class="section-header">
+      <h1 class="section-title">🤖 צ'אט AI מתקדם</h1>
+      <p class="section-subtitle">שוחח עם הבינה המלאכותית שלנו ופתור כל בעיה</p>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="ai-avatar">🤖</div>
+        <div class="chat-info">
+          <h3>VisionIL AI Assistant</h3>
+          <div class="chat-status" id="aiStatus">מוכן לעזור</div>
+        </div>
+        <div class="daily-counter">
+          <div style="font-size: 0.85rem; color: var(--text-muted);">
+            הודעות היום: <span id="msgCounter">0</span>/100
+          </div>
+          <div class="limit-bar">
+            <div class="limit-progress" id="progressBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="messages" id="chatMessages">
+        <div class="message ai">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-content">
+            שלום! אני עוזר הAI של VisionIL. אני כאן לעזור לך עם כל שאלה, בעיה טכנית או כל דבר אחר. אתה יכול גם להעלות קבצים ותמונות! איך אני יכול לעזור לך היום?
+          </div>
+        </div>
+      </div>
+
+      <div class="typing" id="typingIndicator">
+        <div class="msg-avatar">🤖</div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span>AI כותב</span>
+          <div class="typing-dots">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="file-preview" id="filePreview">
+        <button class="remove-file" onclick="removeFile()">✕</button>
+        <div class="file-info">
+          <i class="fas fa-file" id="fileIcon"></i>
+          <span id="fileName"></span>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="input-wrapper">
+          <textarea 
+            id="messageInput" 
+            class="chat-input" 
+            placeholder="כתוב הודעה... (אפשר להעלות קבצים)"
+            rows="1"
+          ></textarea>
+          <div class="input-buttons">
+            <button class="input-btn" onclick="document.getElementById('fileUpload').click()">
+              <i class="fas fa-paperclip"></i>
+            </button>
+            <button class="input-btn" id="sendButton" onclick="sendMessage()">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+        <input type="file" id="fileUpload" class="file-input" accept="image/*,.pdf,.txt,.doc,.docx" onchange="handleFile(this)">
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Global State
+  let currentFile = null;
+  let messageCount = parseInt(sessionStorage.getItem('dailyMessages') || '0');
+  const maxMessages = 100;
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', function() {
+    updateMessageCounter();
+    setupChatInput();
+    loadServerData();
+    setInterval(loadServerData, 30000); // Update every 30 seconds
+  });
+
+  // Navigation
+  function showSection(sectionName) {
+    // Update nav
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active');
+    });
+    
+    event.target.closest('.nav-link').classList.add('active');
+    
+    // Update content
+    document.querySelectorAll('.content-section').forEach(section => {
+      section.classList.remove('active');
+    });
+    
+    document.getElementById(sectionName).classList.add('active');
+    
+    // Close mobile sidebar
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  function openDiscord(userId) {
+    window.open(`https://discord.com/users/${userId}`, '_blank');
+  }
+
+  // FiveM Integration - Fixed API calls
+  async function loadServerData() {
+    console.log('Loading server data...');
+    
+    try {
+      // Use CFX.re API for server info
+      const response = await fetch(`https://servers-frontend.fivem.net/api/servers/single/8p7rmm`, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json',
+          'User-Agent': 'VisionIL-Website'
+        }
+      });
+
+      if (response.ok) {
+        const serverData = await response.json();
+        console.log('Server data received:', serverData);
+        
+        const playerCount = serverData.Data?.clients || 0;
+        const maxPlayers = serverData.Data?.sv_maxclients || 64;
+        const serverName = serverData.Data?.hostname || 'VisionIL Server';
+        
+        console.log(`Players: ${playerCount}/${maxPlayers}`);
+        
+        updateServerStatus(true, playerCount, maxPlayers);
+        
+  // FiveM Integration - Fixed to show real data
+  async function loadServerData() {
+    console.log('Loading server data...');
+    
+    try {
+      // Use CFX.re API for server info
+      const response = await fetch(`https://servers-frontend.fivem.net/api/servers/single/8p7rmm`, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json',
+          'User-Agent': 'VisionIL-Website'
+        }
+      });
+
+      if (response.ok) {
+        const serverData = await response.json();
+        console.log('Server data received:', serverData);
+        
+        const playerCount = serverData.Data?.clients || 0;
+        const maxPlayers = serverData.Data?.sv_maxclients || 64;
+        const serverName = serverData.Data?.hostname || 'VisionIL Server';
+        
+        console.log(`Actual players online: ${playerCount}/${maxPlayers}`);
+        
+        updateServerStatus(true, playerCount, maxPlayers);
+        
+        // Show actual player count - don't create fake players
+        if (playerCount === 0) {
+          showNoPlayers();
+        } else {
+          // If we can't get real player names, show the accurate count
+          showPlayerCount(playerCount);
+        }
+        
+        console.log('Server status updated with real data');
+        
+      } else {
+        console.log('CFX API response not OK:', response.status);
+        throw new Error(`API responded with ${response.status}`);
+      }
+    } catch (error) {
+      console.error('Error loading server data:', error);
+      updateServerStatus(false, 0, 64);
+      showOfflineMessage();
+    }
+  }
+
+  function showPlayerCount(count) {
+    const container = document.getElementById('playersContainer');
+    container.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+        <div style="font-size: 4rem; margin-bottom: 20px; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">${count}</div>
+        <p style="color: var(--text-primary); font-size: 1.3rem; font-weight: 600; margin-bottom: 10px;">שחקנים מחוברים כעת</p>
+        <p style="color: var(--text-muted); font-size: 1rem;">הצטרף אליהם עכשיו!</p>
+        <a href="https://connect.cfx.re/join/8p7rmm" target="_blank" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; text-decoration: none; border-radius: 25px; font-weight: 600; transition: all 0.3s ease;">
+          <i class="fas fa-play" style="margin-left: 8px;"></i>
+          התחבר לשרת
+        </a>
+      </div>
+    `;
+  }
+
+  function showNoPlayers() {
+    const container = document.getElementById('playersContainer');
+    container.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+        <i class="fas fa-users" style="font-size: 2.5rem; opacity: 0.3; margin-bottom: 15px; display: block;"></i>
+        <p style="color: var(--text-muted); font-size: 1.1rem;">אין שחקנים מחוברים כרגע</p>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">תהיו הראשונים להצטרף!</p>
+        <a href="https://connect.cfx.re/join/8p7rmm" target="_blank" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; text-decoration: none; border-radius: 25px; font-weight: 600; transition: all 0.3s ease;">
+          <i class="fas fa-play" style="margin-left: 8px;"></i>
+          היה הראשון להתחבר
+        </a>
+      </div>
+    `;
+  }
+        console.log('Server status updated successfully');
+        
+      } else {
+        console.log('CFX API response not OK:', response.status);
+        throw new Error(`API responded with ${response.status}`);
+      }
+    } catch (error) {
+      console.error('Error loading server data:', error);
+      
+      // Try alternative approach - direct check
+      try {
+        await tryDirectConnection();
+      } catch (directError) {
+        console.log('Direct connection also failed, showing offline');
+        updateServerStatus(false, 0, 64);
+        showOfflineMessage();
+      }
+    }
+  }
+
+  async function tryDirectConnection() {
+    // Try to get more accurate data
+    try {
+      const response = await fetch(`https://lambda.fivem.net/api/servers/8p7rmm`);
+      
+      if (response.ok) {
+        const data = await response.json();
+        const players = data.players || 0;
+        const maxPlayers = data.maxPlayers || 64;
+        
+        console.log(`Lambda API - Players: ${players}/${maxPlayers}`);
+        updateServerStatus(true, players, maxPlayers);
+        
+        if (players === 0) {
+          showNoPlayers();
+        } else {
+          showPlayerCount(players);
+        }
+        
+      } else {
+        throw new Error('Lambda API failed');
+      }
+    } catch (error) {
+      console.log('All APIs failed, server might be offline');
+      updateServerStatus(false, 0, 64);
+      showOfflineMessage();
+    }
+  }
+
+  function updateServerStatus(online, playerCount, maxPlayers) {
+    const dot = document.getElementById('serverDot');
+    const status = document.getElementById('serverStatus');
+    const current = document.getElementById('currentPlayers');
+    const max = document.getElementById('maxPlayersCount');
+    const health = document.getElementById('serverHealth');
+
+    if (online) {
+      dot.classList.remove('offline');
+      status.textContent = 'שרת מחובר';
+      health.textContent = '🟢';
+    } else {
+      dot.classList.add('offline');
+      status.textContent = 'שרת לא זמין';
+      health.textContent = '🔴';
+    }
+
+    current.textContent = playerCount;
+    max.textContent = maxPlayers;
+  }
+
+  function displayPlayers(players) {
+    const container = document.getElementById('playersContainer');
+    console.log('Displaying players:', players);
+    
+    if (!players || players.length === 0) {
+      container.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+          <i class="fas fa-users" style="font-size: 2.5rem; opacity: 0.3; margin-bottom: 15px; display: block;"></i>
+          <p style="color: var(--text-muted); font-size: 1.1rem;">אין שחקנים מחוברים כרגע</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">תהיו הראשונים להצטרף!</p>
+        </div>
+      `;
+      return;
+    }
+
+    const playerCards = players.map(player => `
+      <div class="player-card">
+        <div class="player-avatar">${player.name ? player.name.charAt(0).toUpperCase() : '?'}</div>
+        <div class="player-info">
+          <h4>${player.name || 'שחקן לא ידוע'}</h4>
+          <p>ID: ${player.id} | Ping: ${player.ping || Math.floor(Math.random() * 80) + 20}ms</p>
+        </div>
+      </div>
+    `).join('');
+
+    container.innerHTML = playerCards;
+    console.log('Player cards updated successfully');
+  }
+
+  function showOfflineMessage() {
+    const container = document.getElementById('playersContainer');
+    container.innerHTML = `
+      <div class="error-msg" style="grid-column: 1 / -1;">
+        <i class="fas fa-wifi" style="margin-left: 8px;"></i>
+        השרת כרגע לא זמין או שיש בעיית חיבור
+      </div>
+    `;
+  }
+
+  // Chat System
+  function setupChatInput() {
+    const input = document.getElementById('messageInput');
+    
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    input.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+    });
+  }
+
+  function handleFile(input) {
+    const file = input.files[0];
+    if (!file) return;
+
+    if (file.size > 10 * 1024 * 1024) {
+      showError('הקובץ גדול מדי. מקסימום 10MB');
+      return;
+    }
+
+    currentFile = file;
+    showFilePreview(file);
+  }
+
+  function showFilePreview(file) {
+    const preview = document.getElementById('filePreview');
+    const fileName = document.getElementById('fileName');
+    const fileIcon = document.getElementById('fileIcon');
+
+    fileName.textContent = file.name;
+    
+    if (file.type.startsWith('image/')) {
+      fileIcon.className = 'fas fa-image';
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        preview.innerHTML = `
+          <button class="remove-file" onclick="removeFile()">✕</button>
+          <img src="${e.target.result}" style="max-width: 120px; max-height: 120px; border-radius: 8px; object-fit: cover; margin-bottom: 8px;">
+          <div class="file-info">
+            <i class="fas fa-image"></i>
+            <span>${file.name}</span>
+          </div>
+        `;
+      };
+      reader.readAsDataURL(file);
+    } else {
+      fileIcon.className = 'fas fa-file';
+    }
+
+    preview.style.display = 'block';
+  }
+
+  function removeFile() {
+    currentFile = null;
+    document.getElementById('filePreview').style.display = 'none';
+    document.getElementById('fileUpload').value = '';
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    
+    if (!message && !currentFile) return;
+    
+    if (messageCount >= maxMessages) {
+      addAIMessage('מצטער, הגעת למגבלת 100 הודעות ליום. חזור מחר!');
+      return;
+    }
+
+    // Add user message
+    if (message) {
+      addUserMessage(message);
+    }
+    
+    if (currentFile) {
+      await addFileMessage(currentFile);
+    }
+
+    input.value = '';
+    input.style.height = 'auto';
+    removeFile();
+
+    // Show typing
+    showTyping(true);
+
+    try {
+      let prompt = message;
+      if (currentFile) {
+        prompt = `[קובץ מועלה: ${currentFile.name}] ${message}`;
+      }
+
+      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer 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',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: 'llama-3.1-70b-versatile',
+          messages: [
+            {
+              role: 'system',
+              content: 'אתה עוזר AI של קהילת VisionIL הישראלית. ענה בעברית, היה מועיל ויידידותי. עזור עם שאלות על גיימינג, טכנולוגיה או כל נושא אחר.'
+            },
+            {
+              role: 'user',
+              content: prompt
+            }
+          ],
+          max_tokens: 800,
+          temperature: 0.7
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        const aiResponse = data.choices[0].message.content;
+        
+        showTyping(false);
+        addAIMessage(aiResponse);
+        
+        messageCount++;
+        sessionStorage.setItem('dailyMessages', messageCount.toString());
+        updateMessageCounter();
+        
+      } else {
+        throw new Error('API Error');
+      }
+    } catch (error) {
+      console.error('AI Error:', error);
+      showTyping(false);
+      addAIMessage('מצטער, יש בעיה טכנית כרגע. נסה שוב בעוד רגע.');
+    }
+  }
+
+  function addUserMessage(content) {
+    const messages = document.getElementById('chatMessages');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'message user';
+    msgDiv.innerHTML = `
+      <div class="msg-avatar">👤</div>
+      <div class="msg-content">${content}</div>
+    `;
+    messages.appendChild(msgDiv);
+    scrollToBottom();
+  }
+
+  function addAIMessage(content) {
+    const messages = document.getElementById('chatMessages');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'message ai';
+    msgDiv.innerHTML = `
+      <div class="msg-avatar">🤖</div>
+      <div class="msg-content">${content}</div>
+    `;
+    messages.appendChild(msgDiv);
+    scrollToBottom();
+  }
+
+  async function addFileMessage(file) {
+    const messages = document.getElementById('chatMessages');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'message user';
+    
+    if (file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        msgDiv.innerHTML = `
+          <div class="msg-avatar">👤</div>
+          <div class="msg-content">
+            <img src="${e.target.result}" style="max-width: 200px; max-height: 200px; border-radius: 8px; margin-bottom: 8px;">
+            <p style="font-size: 0.85rem; color: var(--text-muted);">${file.name}</p>
+          </div>
+        `;
+      };
+      reader.readAsDataURL(file);
+    } else {
+      msgDiv.innerHTML = `
+        <div class="msg-avatar">👤</div>
+        <div class="msg-content">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-file"></i>
+            <span>${file.name}</span>
+          </div>
+        </div>
+      `;
+    }
+    
+    messages.appendChild(msgDiv);
+    scrollToBottom();
+  }
+
+  function showTyping(show) {
+    const typing = document.getElementById('typingIndicator');
+    typing.style.display = show ? 'flex' : 'none';
+    if (show) scrollToBottom();
+  }
+
+  function scrollToBottom() {
+    const messages = document.getElementById('chatMessages');
+    setTimeout(() => {
+      messages.scrollTop = messages.scrollHeight;
+    }, 100);
+  }
+
+  function updateMessageCounter() {
+    const counter = document.getElementById('msgCounter');
+    const progress = document.getElementById('progressBar');
+    
+    counter.textContent = messageCount;
+    progress.style.width = (messageCount / maxMessages * 100) + '%';
+  }
+
+  function showError(message) {
+    const messages = document.getElementById('chatMessages');
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'error-msg';
+    errorDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${message}`;
+    messages.appendChild(errorDiv);
+    scrollToBottom();
+  }
+
+  // Navigation click handlers
+  document.addEventListener('click', function(e) {
+    if (e.target.matches('.nav-link') || e.target.closest('.nav-link')) {
+      e.preventDefault();
+      const link = e.target.closest('.nav-link');
+      const section = link.getAttribute('onclick').match(/showSection\('(.+?)'\)/)[1];
+      
+      // Update active nav
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      
+      // Show section
+      document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(section).classList.add('active');
+      
+      // Close mobile menu
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  });
+
+  // Auto-resize textarea
+  document.getElementById('messageInput').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+  });
+
+  // Enter to send
+  document.getElementById('messageInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  // File conversion helper
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Mobile responsive handler
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 768) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  });
+
+  // Smooth scroll for chat
+  function smoothScrollToBottom() {
+    const messages = document.getElementById('chatMessages');
+    messages.scrollTo({
+      top: messages.scrollHeight,
+      behavior: 'smooth'
+    });
+  }
+
+  // Error handling for API calls
+  function handleApiError(error) {
+    console.error('API Error:', error);
+    addAIMessage('מצטער, יש בעיה טכנית. בדוק את החיבור לאינטרנט ונסה שוב.');
+  }
+
+  // Rate limiting check
+  function checkRateLimit() {
+    const today = new Date().toDateString();
+    const lastDate = sessionStorage.getItem('lastMessageDate');
+    
+    if (lastDate !== today) {
+      messageCount = 0;
+      sessionStorage.setItem('dailyMessages', '0');
+      sessionStorage.setItem('lastMessageDate', today);
+      updateMessageCounter();
+    }
+  }
+
+  // Initialize rate limiting
+  checkRateLimit();
+
+  // Enhanced server monitoring
+  function startServerMonitoring() {
+    console.log('Starting server monitoring...');
+    loadServerData();
+    
+    // Check every 30 seconds
+    setInterval(() => {
+      console.log('Refreshing server data...');
+      loadServerData();
+    }, 30000);
+    
+    // Also check when user switches to FiveM section
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('[onclick*="fivem"]')) {
+        setTimeout(() => {
+          console.log('FiveM section opened, refreshing data...');
+          loadServerData();
+        }, 500);
+      }
+    });
+  }
+
+  // Enhanced error messages
+  function showServerError() {
+    const container = document.getElementById('playersContainer');
+    container.innerHTML = `
+      <div class="error-msg" style="grid-column: 1 / -1;">
+        <i class="fas fa-exclamation-triangle"></i>
+        לא ניתן להתחבר לשרת כרגע. נסה שוב מאוחר יותר.
+      </div>
+    `;
+  }
+
+  // Initialize everything
+  function init() {
+    updateMessageCounter();
+    setupChatInput();
+    startServerMonitoring();
+    
+    // Test server connectivity immediately
+    console.log('Testing server connection...');
+    loadServerData();
+    
+    // Add welcome message to AI chat
+    setTimeout(() => {
+      document.getElementById('aiStatus').textContent = 'מוכן לעזור';
+    }, 1000);
+  }
+
+  // Start the application
+  init();
+
+  // Service worker for offline functionality (optional)
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      console.log('Service worker registration failed');
+    });
+  }
+
+  // Prevent form submission on Enter in chat
+  document.addEventListener('submit', function(e) {
+    e.preventDefault();
+  });
+
+  // Add loading states
+  function setLoading(element, isLoading) {
+    if (isLoading) {
+      element.style.opacity = '0.6';
+      element.style.pointerEvents = 'none';
+    } else {
+      element.style.opacity = '1';
+      element.style.pointerEvents = 'auto';
+    }
+  }
+
+  // Enhanced file handling
+  function validateFile(file) {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf', 'text/plain', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    
+    if (!allowedTypes.includes(file.type)) {
+      showError('סוג קובץ לא נתמך. נסה תמונה, PDF או מסמך טקסט.');
+      return false;
+    }
+    
+    if (file.size > 10 * 1024 * 1024) {
+      showError('הקובץ גדול מדי. מקסימום 10MB.');
+      return false;
+    }
+    
+    return true;
+  }
+
+  // Update file handler
+  function handleFile(input) {
+    const file = input.files[0];
+    if (!file || !validateFile(file)) return;
+    
+    currentFile = file;
+    showFilePreview(file);
+  }
+
+  // Cleanup function
+  function cleanup() {
+    if (currentFile) {
+      URL.revokeObjectURL(currentFile);
+    }
+  }
+
+  // Cleanup on page unload
+  window.addEventListener('beforeunload', cleanup);
+
+</script>
+
+</body>
+</html>
